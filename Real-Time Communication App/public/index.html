@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Video Conferencing App</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Landing Page -->
+    <div id="landing-page" class="page active">
+      <div class="landing-content">
+        <div class="logo">
+          <i class="fas fa-video"></i>
+          <h1>VideoMeet</h1>
+        </div>
+        <p class="tagline">Crystal clear video conferencing with screen sharing</p>
+        
+        <div class="actions">
+          <button id="create-room-btn" class="btn btn-primary">
+            <i class="fas fa-plus"></i> Create Meeting
+          </button>
+          <div class="join-room">
+            <input type="text" id="room-input" placeholder="Enter meeting code">
+            <button id="join-room-btn" class="btn btn-secondary">
+              <i class="fas fa-sign-in-alt"></i> Join
+            </button>
+          </div>
+        </div>
+        
+        <div id="room-link" class="room-link hidden">
+          <p>Share this link:</p>
+          <div class="link-container">
+            <input type="text" id="meeting-link" readonly>
+            <button id="copy-link-btn" class="btn btn-small">
+              <i class="fas fa-copy"></i> Copy
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Meeting Page -->
+    <div id="meeting-page" class="page">
+      <header class="meeting-header">
+        <div class="header-left">
+          <div class="logo-small">
+            <i class="fas fa-video"></i>
+            <span>VideoMeet</span>
+          </div>
+        </div>
+        <div class="header-center">
+          <span id="meeting-id-display"></span>
+          <span id="participant-count" class="participant-count">
+            <i class="fas fa-users"></i> <span id="count">1</span>
+          </span>
+        </div>
+        <div class="header-right">
+          <button id="leave-btn" class="btn btn-danger">
+            <i class="fas fa-phone-slash"></i> Leave
+          </button>
+        </div>
+      </header>
+
+      <main class="meeting-content">
+        <div id="video-grid" class="video-grid">
+          <!-- Local video -->
+          <div class="video-container local" id="local-video-container">
+            <video id="local-video" autoplay muted playsinline></video>
+            <div class="video-overlay">
+              <span class="participant-name">You</span>
+            </div>
+            <div class="video-controls">
+              <button id="toggle-mic-btn" class="control-btn active" title="Toggle Microphone">
+                <i class="fas fa-microphone"></i>
+              </button>
+              <button id="toggle-camera-btn" class="control-btn active" title="Toggle Camera">
+                <i class="fas fa-video"></i>
+              </button>
+              <button id="screen-share-btn" class="control-btn" title="Share Screen">
+                <i class="fas fa-desktop"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <footer class="meeting-footer">
+        <div class="footer-controls">
+          <button id="mic-btn" class="control-btn active" title="Toggle Microphone">
+            <i class="fas fa-microphone"></i>
+            <span>Mute</span>
+          </button>
+          <button id="camera-btn" class="control-btn active" title="Toggle Camera">
+            <i class="fas fa-video"></i>
+            <span>Stop Video</span>
+          </button>
+          <button id="share-screen-btn" class="control-btn" title="Share Screen">
+            <i class="fas fa-desktop"></i>
+            <span>Share Screen</span>
+          </button>
+          <button id="chat-btn" class="control-btn" title="Chat">
+            <i class="fas fa-comment"></i>
+            <span>Chat</span>
+          </button>
+          <button id="participants-btn" class="control-btn" title="Participants">
+            <i class="fas fa-users"></i>
+            <span>Participants</span>
+          </button>
+          <button id="leave-meeting-btn" class="control-btn btn-danger-footer" title="Leave Meeting">
+            <i class="fas fa-phone-slash"></i>
+            <span>Leave</span>
+          </button>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Chat Panel -->
+  <div id="chat-panel" class="side-panel hidden">
+    <div class="panel-header">
+      <h3>Chat</h3>
+      <button id="close-chat" class="close-btn">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    <div id="chat-messages" class="chat-messages"></div>
+    <div class="chat-input">
+      <input type="text" id="chat-input" placeholder="Type a message...">
+      <button id="send-chat-btn">
+        <i class="fas fa-paper-plane"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Participants Panel -->
+  <div id="participants-panel" class="side-panel hidden">
+    <div class="panel-header">
+      <h3>Participants (<span id="participants-list-count">1</span>)</h3>
+      <button id="close-participants" class="close-btn">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    <div id="participants-list" class="participants-list">
+      <div class="participant-item">
+        <span class="participant-name">You (Host)</span>
+        <span class="participant-status">
+          <i class="fas fa-microphone"></i>
+          <i class="fas fa-video"></i>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Project Manager</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-brand">
+      <h2>Project Manager</h2>
+    </div>
+    <div class="nav-menu">
+      <a href="dashboard.html" class="nav-link active">Projects</a>
+      <a href="my-tasks.html" class="nav-link">My Tasks</a>
+      <div class="nav-notifications">
+        <button class="notification-btn" id="notificationBtn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+          </svg>
+          <span class="notification-badge hidden" id="notificationBadge">0</span>
+        </button>
+        <div class="notifications-dropdown hidden" id="notificationsDropdown">
+          <div class="notifications-header">
+            <h3>Notifications</h3>
+            <button class="mark-all-read" id="markAllRead">Mark all read</button>
+          </div>
+          <div class="notifications-list" id="notificationsList">
+            <p class="no-notifications">No notifications</p>
+          </div>
+        </div>
+      </div>
+      <div class="nav-user">
+        <img src="" alt="" class="user-avatar" id="userAvatar">
+        <span class="user-name" id="userName"></span>
+        <button class="btn-logout" id="logoutBtn">Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="dashboard-header">
+      <h1>My Projects</h1>
+      <button class="btn btn-primary" id="newProjectBtn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="12" y1="5" x2="12" y2="19"></line>
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+        </svg>
+        New Project
+      </button>
+    </div>
+
+    <!-- Projects Grid -->
+    <div class="projects-grid" id="projectsGrid">
+      <!-- Projects will be loaded here -->
+    </div>
+
+    <!-- Empty State -->
+    <div class="empty-state hidden" id="emptyState">
+      <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+        <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+      </svg>
+      <h2>No projects yet</h2>
+      <p>Create your first project to get started</p>
+      <button class="btn btn-primary" id="emptyNewProjectBtn">Create Project</button>
+    </div>
+  </main>
+
+  <!-- New Project Modal -->
+  <div class="modal hidden" id="newProjectModal">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Create New Project</h2>
+        <button class="modal-close" id="closeProjectModal">&times;</button>
+      </div>
+      <form id="newProjectForm">
+        <div class="form-group">
+          <label for="projectTitle">Project Title</label>
+          <input type="text" id="projectTitle" name="title" required placeholder="Enter project title">
+        </div>
+        <div class="form-group">
+          <label for="projectDescription">Description</label>
+          <textarea id="projectDescription" name="description" rows="4" placeholder="Enter project description"></textarea>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="cancelProjectBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Create Project</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Edit Project Modal -->
+  <div class="modal hidden" id="editProjectModal">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Edit Project</h2>
+        <button class="modal-close" id="closeEditModal">&times;</button>
+      </div>
+      <form id="editProjectForm">
+        <input type="hidden" id="editProjectId">
+        <div class="form-group">
+          <label for="editProjectTitle">Project Title</label>
+          <input type="text" id="editProjectTitle" name="title" required>
+        </div>
+        <div class="form-group">
+          <label for="editProjectDescription">Description</label>
+          <textarea id="editProjectDescription" name="description" rows="4"></textarea>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-danger" id="deleteProjectBtn">Delete Project</button>
+          <button type="submit" class="btn btn-primary">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Invite Member Modal -->
+  <div class="modal hidden" id="inviteModal">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Invite Team Member</h2>
+        <button class="modal-close" id="closeInviteModal">&times;</button>
+      </div>
+      <form id="inviteForm">
+        <input type="hidden" id="inviteProjectId">
+        <div class="form-group">
+          <label for="inviteEmail">Member Email</label>
+          <input type="email" id="inviteEmail" name="email" required placeholder="Enter member's email">
+        </div>
+        <div class="form-group">
+          <label for="inviteRole">Role</label>
+          <select id="inviteRole" name="role">
+            <option value="member">Member</option>
+            <option value="admin">Admin</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Current Members</label>
+          <div class="members-list" id="membersList"></div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="cancelInviteBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Send Invite</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="api.js"></script>
+  <script src="dashboard.js"></script>
+  <script src="notifications.js"></script>
+</body>
+</html>

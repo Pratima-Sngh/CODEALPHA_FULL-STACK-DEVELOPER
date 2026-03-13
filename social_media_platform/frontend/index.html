@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Social Media Platform</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="#" onclick="showPage('home')">
+                    <i class="fas fa-share-alt"></i> SocialConnect
+                </a>
+            </div>
+            <div class="nav-links" id="navLinks">
+                <a href="#" onclick="showPage('home')" class="nav-link" id="navHome">
+                    <i class="fas fa-home"></i> <span>Home</span>
+                </a>
+                <a href="#" onclick="showPage('explore')" class="nav-link" id="navExplore">
+                    <i class="fas fa-compass"></i> <span>Explore</span>
+                </a>
+                <a href="#" onclick="showPage('profile')" class="nav-link" id="navProfile">
+                    <i class="fas fa-user"></i> <span>Profile</span>
+                </a>
+                <a href="#" onclick="logout()" class="nav-link" id="navLogout">
+                    <i class="fas fa-sign-out-alt"></i> <span>Logout</span>
+                </a>
+            </div>
+            <div class="nav-menu-toggle" onclick="toggleMobileMenu()">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Auth Section -->
+        <section id="authSection" class="auth-section">
+            <div class="auth-container">
+                <!-- Login Form -->
+                <div class="auth-box" id="loginBox">
+                    <div class="auth-header">
+                        <h1>Welcome Back</h1>
+                        <p>Sign in to continue</p>
+                    </div>
+                    <form id="loginForm" class="auth-form">
+                        <div class="form-group">
+                            <label for="loginEmail">Email</label>
+                            <input type="email" id="loginEmail" required placeholder="Enter your email">
+                        </div>
+                        <div class="form-group">
+                            <label for="loginPassword">Password</label>
+                            <input type="password" id="loginPassword" required placeholder="Enter your password">
+                        </div>
+                        <button type="submit" class="btn btn-primary">Sign In</button>
+                    </form>
+                    <div class="auth-switch">
+                        <p>Don't have an account? <a href="#" onclick="showAuthForm('register')">Sign Up</a></p>
+                    </div>
+                </div>
+
+                <!-- Register Form -->
+                <div class="auth-box" id="registerBox" style="display: none;">
+                    <div class="auth-header">
+                        <h1>Create Account</h1>
+                        <p>Join our community</p>
+                    </div>
+                    <form id="registerForm" class="auth-form">
+                        <div class="form-group">
+                            <label for="registerUsername">Username</label>
+                            <input type="text" id="registerUsername" required placeholder="Choose a username">
+                        </div>
+                        <div class="form-group">
+                            <label for="registerEmail">Email</label>
+                            <input type="email" id="registerEmail" required placeholder="Enter your email">
+                        </div>
+                        <div class="form-group">
+                            <label for="registerPassword">Password</label>
+                            <input type="password" id="registerPassword" required placeholder="Create a password">
+                        </div>
+                        <button type="submit" class="btn btn-primary">Create Account</button>
+                    </form>
+                    <div class="auth-switch">
+                        <p>Already have an account? <a href="#" onclick="showAuthForm('login')">Sign In</a></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Home Page -->
+        <section id="homePage" class="page" style="display: none;">
+            <div class="feed-container">
+                <div class="create-post-card">
+                    <div class="create-post-header">
+                        <img src="images/default-avatar.png" alt="Profile" class="user-avatar" id="currentUserAvatar">
+                        <textarea id="postContent" placeholder="What's on your mind?" maxlength="1000"></textarea>
+                    </div>
+                    <div class="create-post-actions">
+                        <div class="post-image-upload">
+                            <label for="postImage" class="upload-label">
+                                <i class="fas fa-image"></i> Add Image
+                            </label>
+                            <input type="file" id="postImage" accept="image/*" style="display: none;">
+                        </div>
+                        <button class="btn btn-primary" onclick="createPost()">Post</button>
+                    </div>
+                    <div id="postImagePreview" class="post-image-preview" style="display: none;">
+                        <img src="" alt="Preview">
+                        <button onclick="removePostImage()"><i class="fas fa-times"></i></button>
+                    </div>
+                </div>
+                
+                <div id="feedPosts" class="posts-container">
+                    <!-- Posts will be loaded here -->
+                </div>
+            </div>
+            
+            <div class="sidebar">
+                <div class="sidebar-card">
+                    <h3>Suggested Users</h3>
+                    <div id="suggestedUsers">
+                        <!-- Suggested users will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Explore Page -->
+        <section id="explorePage" class="page" style="display: none;">
+            <div class="explore-container">
+                <h2>Explore All Posts</h2>
+                <div id="explorePosts" class="posts-grid">
+                    <!-- All posts will be loaded here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Profile Page -->
+        <section id="profilePage" class="page" style="display: none;">
+            <div class="profile-container">
+                <div class="profile-header">
+                    <div class="profile-cover"></div>
+                    <div class="profile-info">
+                        <img src="images/default-avatar.png" alt="Profile" class="profile-avatar" id="profileAvatar">
+                        <div class="profile-details">
+                            <h2 id="profileUsername">Username</h2>
+                            <p id="profileEmail">email@example.com</p>
+                            <p id="profileBio" class="bio">Bio goes here</p>
+                            <div class="profile-stats">
+                                <div class="stat">
+                                    <span class="stat-count" id="profileFollowers">0</span>
+                                    <span class="stat-label">Followers</span>
+                                </div>
+                                <div class="stat">
+                                    <span class="stat-count" id="profileFollowing">0</span>
+                                    <span class="stat-label">Following</span>
+                                </div>
+                                <div class="stat">
+                                    <span class="stat-count" id="profilePosts">0</span>
+                                    <span class="stat-label">Posts</span>
+                                </div>
+                            </div>
+                            <button class="btn btn-outline" id="editProfileBtn" onclick="showEditProfileModal()">Edit Profile</button>
+                            <button class="btn btn-primary" id="followProfileBtn" onclick="toggleFollowUser()" style="display: none;">Follow</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="profile-posts">
+                    <h3>My Posts</h3>
+                    <div id="profilePostsContainer">
+                        <!-- User's posts will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Other User Profile Page -->
+        <section id="otherProfilePage" class="page" style="display: none;">
+            <div class="profile-container">
+                <div class="profile-header">
+                    <div class="profile-cover"></div>
+                    <div class="profile-info">
+                        <img src="images/default-avatar.png" alt="Profile" class="profile-avatar" id="otherProfileAvatar">
+                        <div class="profile-details">
+                            <h2 id="otherProfileUsername">Username</h2>
+                            <p id="otherProfileEmail">email@example.com</p>
+                            <p id="otherProfileBio" class="bio">Bio goes here</p>
+                            <div class="profile-stats">
+                                <div class="stat">
+                                    <span class="stat-count" id="otherProfileFollowers">0</span>
+                                    <span class="stat-label">Followers</span>
+                                </div>
+                                <div class="stat">
+                                    <span class="stat-count" id="otherProfileFollowing">0</span>
+                                    <span class="stat-label">Following</span>
+                                </div>
+                                <div class="stat">
+                                    <span class="stat-count" id="otherProfilePosts">0</span>
+                                    <span class="stat-label">Posts</span>
+                                </div>
+                            </div>
+                            <button class="btn btn-primary" id="otherFollowBtn" onclick="toggleFollowUser()">Follow</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="profile-posts">
+                    <h3>Posts</h3>
+                    <div id="otherProfilePostsContainer">
+                        <!-- User's posts will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Edit Profile Modal -->
+    <div id="editProfileModal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeEditProfileModal()">&times;</span>
+            <h2>Edit Profile</h2>
+            <form id="editProfileForm">
+                <div class="form-group">
+                    <label for="editUsername">Username</label>
+                    <input type="text" id="editUsername" required>
+                </div>
+                <div class="form-group">
+                    <label for="editEmail">Email</label>
+                    <input type="email" id="editEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="editBio">Bio</label>
+                    <textarea id="editBio" maxlength="500" placeholder="Tell us about yourself"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="editProfilePicture">Profile Picture URL</label>
+                    <input type="text" id="editProfilePicture" placeholder="Enter image URL">
+                </div>
+                <button type="submit" class="btn btn-primary">Save Changes</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Post Modal -->
+    <div id="postModal" class="modal">
+        <div class="modal-content post-modal-content">
+            <span class="modal-close" onclick="closePostModal()">&times;</span>
+            <div id="postModalBody">
+                <!-- Post details will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <!-- Scripts -->
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
